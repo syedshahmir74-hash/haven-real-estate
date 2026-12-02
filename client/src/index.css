@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-haven-cream: #F7F5F0;
+  --color-haven-card: #FFFFFF;
+  --color-haven-green: #14281D;
+  --color-haven-green-hover: #1E3A2B;
+  --color-haven-gold: #C5A059;
+  --color-haven-border: #E5E0D8;
+  --color-haven-muted: #6B706B;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-haven-cream);
+    color: var(--color-haven-green);
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-serif-title {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
