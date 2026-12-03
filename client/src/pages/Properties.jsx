@@ -8,19 +8,28 @@ export default function Properties() {
   const [properties, setProperties] = useState([]);
   const [selectedType, setSelectedType] = useState('All Properties');
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     const fetchProperties = async () => {
       setLoading(true);
+      setErrorMsg('');
       try {
         const query =
           selectedType !== 'All Properties'
             ? `?propertyType=${encodeURIComponent(selectedType)}`
             : '';
         const { data } = await API.get(`/properties${query}`);
-        setProperties(data);
+        const list = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.properties)
+            ? data.properties
+            : [];
+        setProperties(list);
       } catch (err) {
-        console.error(err);
+        console.error('Failed to fetch properties:', err);
+        setErrorMsg(err?.response?.data?.message || err.message || 'Request failed');
+        setProperties([]);
       } finally {
         setLoading(false);
       }
@@ -60,6 +69,10 @@ export default function Properties() {
           {[1, 2, 3].map((n) => (
             <div key={n} className="h-96 rounded-3xl bg-white border border-[#E5E0D8] animate-pulse" />
           ))}
+        </div>
+      ) : errorMsg ? (
+        <div className="mt-12 text-center py-16 bg-white rounded-3xl border border-[#E5E0D8]">
+          <p className="font-serif-title text-2xl text-[#14281D]">{errorMsg}</p>
         </div>
       ) : properties.length === 0 ? (
         <div className="mt-12 text-center py-16 bg-white rounded-3xl border border-[#E5E0D8]">
